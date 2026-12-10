@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://abdulhamidgg.github.io/baloracraft/sitemap.xml
