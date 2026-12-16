@@ -1,0 +1,15 @@
+{
+  "name": "Balora Craft",
+  "short_name": "Balora Craft",
+  "description": "Bepul 3D blok o'yini: qur, qazib ol, asbob yasa, do'stlaring bilan o'yna.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "background_color": "#121733",
+  "theme_color": "#121733",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

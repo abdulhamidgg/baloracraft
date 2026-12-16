@@ -11,9 +11,6 @@ const headPart = src.slice(0, cut).replace(/<title>[^<]*<\/title>\s*/, "");
 const bodyPart = src.slice(cut);
 
 const desc = "Balora Craft — brauzerda va telefonda bepul o'ynaladigan 3D blok o'yini: qur, qazib ol, asbob yasa, Soyalar Qirolini yeng. O'zbek, rus va ingliz tillarida.";
-const icon = "data:image/svg+xml," + encodeURIComponent(
-  "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><path d='M32 4 58 18 32 32 6 18Z' fill='#74c365'/><path d='M6 18 32 32v28L6 46Z' fill='#8a5d3b'/><path d='M58 18 32 32v28l26-14Z' fill='#a8744a'/></svg>"
-);
 
 const html = `<!doctype html>
 <html lang="uz">
@@ -24,7 +21,15 @@ const html = `<!doctype html>
 <meta name="description" content="${desc}">
 <meta name="keywords" content="Balora Craft, Balora, blok o'yin, 3D o'yin, brauzer o'yini, bepul o'yin, sandbox, o'zbekcha o'yin">
 <link rel="canonical" href="${SITE}">
-<link rel="icon" href="${icon}">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Balora Craft">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:image" content="${SITE}icon-512.png">
 <meta name="theme-color" content="#121733">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Balora Craft">
