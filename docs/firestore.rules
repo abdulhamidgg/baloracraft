@@ -1,0 +1,26 @@
+rules_version = '2';
+// Balora Craft — Firestore security rules.
+// Paste into Firebase console > Firestore Database > Rules, then press Publish.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Each player's profile (nick, colors, friends) and cloud save: only the owner can read or write.
+    match /users/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+      match /data/{doc} {
+        allow read, write: if request.auth != null && request.auth.uid == uid
+          && (request.resource == null || request.resource.size() < 1000000);
+      }
+    }
+
+    // Reserved nicknames: anyone may check if a name exists; only its owner may claim or release it.
+    match /nicks/{nid} {
+      allow read: if true;
+      allow create: if request.auth != null
+        && request.resource.data.uid == request.auth.uid
+        && nid.matches('^[a-z0-9-]{2,24}$');
+      allow update, delete: if request.auth != null && resource.data.uid == request.auth.uid
+        && (request.resource == null || request.resource.data.uid == request.auth.uid);
+    }
+  }
+}

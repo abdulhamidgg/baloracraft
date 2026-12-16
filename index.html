@@ -277,6 +277,20 @@ body.mm #plist{top:calc(198px + env(safe-area-inset-top,0px))}
 @keyframes logoBob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-6px) rotate(3deg)}}
 @media (prefers-reduced-motion:reduce){#logoImg{animation:none}}
 @media (max-width:420px){#logoImg{width:64px;height:64px}}
+.acard{max-width:420px;z-index:30}
+#acct{z-index:30;background:radial-gradient(circle at 50% 20%,rgba(60,50,120,.55),rgba(8,8,20,.82))}
+.acv{display:flex;flex-direction:column;gap:12px}.acv>.btn{flex:0 0 auto}.acv .btns .btn{flex:1 1 120px}.acv h2{margin:0;font-size:24px}
+.acLogo{width:64px;height:64px;image-rendering:pixelated}
+.acIn{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid var(--panel-edge);background:rgba(0,0,0,.3);color:var(--ink);font:inherit;font-size:16px;font-weight:700;-webkit-user-select:text;user-select:text}
+.acIn:focus-visible,#acGoogle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.gmark{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#fff;color:#4a6ee0;font-size:15px;margin-right:6px;vertical-align:middle}
+.acOr{display:flex;align-items:center;gap:10px;color:var(--ink-dim);font-size:13px}.acOr::before,.acOr::after{content:"";flex:1;height:1px;background:var(--panel-edge)}
+.linkBtn{background:none;border:0;color:var(--ink-dim);font:inherit;font-size:14px;font-weight:700;text-decoration:underline;cursor:pointer;padding:6px;min-height:44px}
+.acctRow{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.frList{display:flex;flex-direction:column;gap:6px;max-height:220px;overflow:auto}
+.frRow{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;background:rgba(255,255,255,.06)}
+.frRow span{flex:1;font-weight:800;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.frRow .btn{flex:0 0 auto;padding:9px 14px;font-size:14px}
 #onFriend{flex:1 1 160px;min-width:0;padding:11px 12px;border-radius:10px;border:1px solid var(--panel-edge);background:rgba(0,0,0,.3);color:var(--ink);font:inherit;font-size:16px;font-weight:700;-webkit-user-select:text;user-select:text}
 #onId{font-size:16px}
 #callIn{background:rgba(8,8,20,.55);z-index:20}
@@ -353,6 +367,8 @@ body.mm #plist{top:calc(198px + env(safe-area-inset-top,0px))}
       <input id="nick" maxlength="16" data-tp="nickPh">
       <div class="swatches" id="swatches"></div>
     </div>
+    <div id="acctRow" class="acctRow" hidden><span id="acctName" class="info"></span><button id="acctBtn" class="tog"></button></div>
+    <div id="siteBox" class="card plain" hidden><p class="info" data-t="unifyT"></p><a class="btn primary" href="https://abdulhamidgg.github.io/baloracraft/" target="_blank" rel="noopener" data-t="unifyBtn"></a></div>
     <div id="mainBox" hidden>
       <div class="card plain">
         <p id="worldInfo" class="info"></p>
@@ -432,6 +448,30 @@ body.mm #plist{top:calc(198px + env(safe-area-inset-top,0px))}
   </div>
 </div>
 
+<div id="acct" class="overlay" hidden>
+  <div class="card acard">
+    <div class="logoRow"><img class="acLogo" alt=""><h1 class="logo">Balora<span>Craft</span></h1></div>
+    <div id="acLoginV" class="acv">
+      <h2 data-t="acTitle"></h2>
+      <p class="note" data-t="acSub"></p>
+      <button id="acGoogle" class="btn primary"><b class="gmark">G</b> <span data-t="acGoogle"></span></button>
+      <div class="acOr"><span data-t="acOr"></span></div>
+      <input id="acEmail" class="acIn" type="email" autocomplete="email" data-tp="acEmail">
+      <input id="acPass" class="acIn" type="password" autocomplete="current-password" data-tp="acPass">
+      <div class="btns"><button id="acLogin" class="btn primary" data-t="acLogin"></button><button id="acSignup" class="btn ghost" data-t="acSignup"></button></div>
+      <button id="acForgot" class="linkBtn" data-t="acForgot"></button>
+    </div>
+    <div id="acNickV" class="acv" hidden>
+      <h2 data-t="acNickTitle"></h2>
+      <p class="note" data-t="acNickSub"></p>
+      <input id="acNick" class="acIn" maxlength="16" autocomplete="nickname" data-tp="nickPh">
+      <button id="acNickSave" class="btn primary" data-t="acNickSave"></button>
+    </div>
+    <p class="warn" id="acMsg" hidden></p>
+    <button id="acGuest" class="linkBtn" data-t="acGuest"></button>
+  </div>
+</div>
+
 <div id="online" class="overlay" hidden>
   <div class="setcard">
     <div class="invhead"><h2 data-t="onTitle"></h2><button id="onClose" class="closeBtn" data-t="close"></button></div>
@@ -439,6 +479,11 @@ body.mm #plist{top:calc(198px + env(safe-area-inset-top,0px))}
     <p class="note" id="onStatus"></p>
     <p class="note" data-t="onHint"></p>
     <div class="nickRow"><input id="onFriend" maxlength="16" autocomplete="off" data-tp="onFriendPh"><button id="onCall" class="btn primary" data-t="onCall"></button></div>
+    <div id="frBox" hidden>
+      <p class="sub" data-t="frTitle"></p>
+      <div id="frList" class="frList"></div>
+      <div class="nickRow"><input id="frIn" class="acIn" maxlength="16" autocomplete="off" data-tp="frAddPh"><button id="frAddBtn" class="btn ghost" data-t="frAdd"></button></div>
+    </div>
     <p class="warn" id="onMsg" hidden></p>
     <button id="onLeaveBtn" class="btn ghost" hidden data-t="onLeave"></button>
   </div>
@@ -617,6 +662,24 @@ Object.assign(ITEMN.en,{29:"Treasure chest",30:"Opened chest",31:"Tall grass",32
 Object.assign(ITEMN.uz,{35:"Vulqon toshi",36:"Lava",37:"Portal",38:"Karavot",39:"Jun",40:"Narvon",41:"Bug'doy ko'chati",42:"Bug'doy ko'chati",43:"Bug'doy ko'chati",44:"Pishgan bug'doy",45:"Ko'chat",46:"Tosh g'isht",47:"Qizil tosh",48:"Nur tosh",126:"Chaqmoq",127:"Bug'doy",128:"Urug'",129:"Non"});
 Object.assign(ITEMN.ru,{35:"Вулканический камень",36:"Лава",37:"Портал",38:"Кровать",39:"Шерсть",40:"Лестница",41:"Росток пшеницы",42:"Росток пшеницы",43:"Росток пшеницы",44:"Спелая пшеница",45:"Саженец",46:"Каменный кирпич",47:"Красный камень",48:"Светящийся камень",126:"Огниво",127:"Пшеница",128:"Семена",129:"Хлеб"});
 Object.assign(ITEMN.en,{35:"Volcanic stone",36:"Lava",37:"Portal",38:"Bed",39:"Wool",40:"Ladder",41:"Wheat sprout",42:"Wheat sprout",43:"Wheat sprout",44:"Ripe wheat",45:"Sapling",46:"Stone bricks",47:"Red rock",48:"Glowstone",126:"Flint and steel",127:"Wheat",128:"Seeds",129:"Bread"});
+Object.assign(L.uz,{acTitle:"Xush kelibsiz!",acSub:"Akkaunt bilan kirsangiz, o'yiningiz saqlanadi va istalgan telefon yoki kompyuterda davom etadi. Ismingiz faqat sizniki bo'ladi.",acGoogle:"Google bilan kirish",acOr:"yoki email bilan",acEmail:"Email",acPass:"Parol (kamida 6 belgi)",acLogin:"Kirish",acSignup:"Ro'yxatdan o'tish",acForgot:"Parolni unutdim",acGuest:"Akkauntsiz, mehmon bo'lib o'ynash",
+  acNickTitle:"O'yindagi ismingiz",acNickSub:"Do'stlaringiz sizni shu ism bilan topib chaqiradi. Keyin o'zgartirib bo'lmaydi.",acNickSave:"Saqlash va boshlash",acNickBad:"Ismda kamida 2 ta harf yoki raqam bo'lsin",acNickTaken:"Bu ism band, boshqasini tanlang",
+  acErrCred:"Email yoki parol noto'g'ri",acErrUsed:"Bu email bilan akkaunt bor: \"Kirish\"ni bosing",acErrWeak:"Parol kamida 6 belgi bo'lsin",acErrEmail:"Emailni to'g'ri yozing",acNet:"Internet yo'q yoki server javob bermadi",acErrMany:"Juda ko'p urinish, birozdan keyin qayta urinib ko'ring",acErrDomain:"Sayt hali Firebase'da ruxsat etilmagan",acErr:"Xatolik yuz berdi, qayta urinib ko'ring",
+  acSignedAs:"Akkaunt: {n}",acGuestNow:"Mehmon rejimi: o'yin faqat shu qurilmada",acLogout:"Chiqish",acLoginBtn:"Kirish",acSynced:"O'yiningiz bulutdan yuklandi",acCloudBig:"Dunyo juda katta, bulutga sig'madi: shu qurilmada saqlanadi",acWelcome:"Xush kelibsiz, {n}!",acBye:"Akkauntdan chiqdingiz",acResetSent:"Parolni tiklash havolasi emailingizga yuborildi",
+  frTitle:"Do'stlarim",frAdd:"Qo'shish",frAddPh:"Do'stning ismi",frNone:"Hali do'st yo'q. Ismini yozib qo'shing, keyin bir bosishda chaqirasiz.",frAdded:"{n} do'stlar ro'yxatida",frNotFound:"\"{n}\" ismli o'yinchi topilmadi",frRemove:"O'chirish",
+  unifyT:"Balora Craft endi bitta manzilda: telefon va kompyuterdan, do'stlar bilan va akkaunt bilan.",unifyBtn:"Saytda ochish"});
+Object.assign(L.ru,{acTitle:"Добро пожаловать!",acSub:"Войдите в аккаунт: игра сохранится и продолжится на любом телефоне или компьютере. Ваше имя будет только вашим.",acGoogle:"Войти через Google",acOr:"или по email",acEmail:"Email",acPass:"Пароль (минимум 6 символов)",acLogin:"Войти",acSignup:"Регистрация",acForgot:"Забыли пароль?",acGuest:"Играть как гость, без аккаунта",
+  acNickTitle:"Ваше имя в игре",acNickSub:"Друзья найдут и позовут вас по этому имени. Изменить его потом нельзя.",acNickSave:"Сохранить и начать",acNickBad:"В имени должно быть минимум 2 буквы или цифры",acNickTaken:"Это имя занято, выберите другое",
+  acErrCred:"Неверный email или пароль",acErrUsed:"Аккаунт с этим email уже есть: нажмите «Войти»",acErrWeak:"Пароль минимум 6 символов",acErrEmail:"Введите правильный email",acNet:"Нет интернета или сервер не ответил",acErrMany:"Слишком много попыток, попробуйте позже",acErrDomain:"Сайт ещё не разрешён в Firebase",acErr:"Произошла ошибка, попробуйте снова",
+  acSignedAs:"Аккаунт: {n}",acGuestNow:"Гостевой режим: игра только на этом устройстве",acLogout:"Выйти",acLoginBtn:"Войти",acSynced:"Игра загружена из облака",acCloudBig:"Мир слишком большой для облака: он сохранён на этом устройстве",acWelcome:"Добро пожаловать, {n}!",acBye:"Вы вышли из аккаунта",acResetSent:"Ссылка для сброса пароля отправлена на email",
+  frTitle:"Мои друзья",frAdd:"Добавить",frAddPh:"Имя друга",frNone:"Друзей пока нет. Добавьте по имени, потом зовите одним нажатием.",frAdded:"{n} в списке друзей",frNotFound:"Игрок «{n}» не найден",frRemove:"Удалить",
+  unifyT:"Balora Craft теперь по одному адресу: с телефона и компьютера, с друзьями и с аккаунтом.",unifyBtn:"Открыть сайт"});
+Object.assign(L.en,{acTitle:"Welcome!",acSub:"Sign in and your game is saved and continues on any phone or computer. Your name stays yours.",acGoogle:"Sign in with Google",acOr:"or with email",acEmail:"Email",acPass:"Password (at least 6 characters)",acLogin:"Sign in",acSignup:"Create account",acForgot:"Forgot password?",acGuest:"Play as a guest, no account",
+  acNickTitle:"Your in-game name",acNickSub:"Friends find and call you by this name. It can't be changed later.",acNickSave:"Save and start",acNickBad:"Use at least 2 letters or digits",acNickTaken:"That name is taken, pick another",
+  acErrCred:"Wrong email or password",acErrUsed:"An account with this email exists: press Sign in",acErrWeak:"Password must be at least 6 characters",acErrEmail:"Enter a valid email",acNet:"No internet or the server didn't answer",acErrMany:"Too many tries, try again later",acErrDomain:"This site isn't allowed in Firebase yet",acErr:"Something went wrong, try again",
+  acSignedAs:"Account: {n}",acGuestNow:"Guest mode: game saved on this device only",acLogout:"Sign out",acLoginBtn:"Sign in",acSynced:"Your game was loaded from the cloud",acCloudBig:"World too big for the cloud: saved on this device",acWelcome:"Welcome, {n}!",acBye:"Signed out",acResetSent:"Password reset link sent to your email",
+  frTitle:"My friends",frAdd:"Add",frAddPh:"Friend's name",frNone:"No friends yet. Add one by name, then call with one tap.",frAdded:"{n} is in your friends",frNotFound:"No player named \"{n}\"",frRemove:"Remove",
+  unifyT:"Balora Craft now lives at one address: phone and computer, with friends and an account.",unifyBtn:"Open the site"});
 Object.assign(ITEMN.uz,{49:"To'q sariq loy",50:"Qizil loy",51:"Sariq loy",52:"Oq loy",53:"Sakura barglari",54:"Changalzor yog'ochi",55:"Changalzor barglari",56:"Pechak",57:"Tarvuz",58:"Mash'al",59:"Sandiq",60:"Qumtosh",61:"Sakura gullari",130:"Kamon",131:"O'q",132:"Tarvuz bo'lagi"});
 Object.assign(ITEMN.ru,{49:"Оранжевая глина",50:"Красная глина",51:"Жёлтая глина",52:"Белая глина",53:"Листья сакуры",54:"Тропическое дерево",55:"Тропические листья",56:"Лиана",57:"Арбуз",58:"Факел",59:"Сундук",60:"Песчаник",61:"Лепестки сакуры",130:"Лук",131:"Стрела",132:"Ломтик арбуза"});
 Object.assign(ITEMN.en,{49:"Orange clay",50:"Red clay",51:"Yellow clay",52:"White clay",53:"Cherry leaves",54:"Jungle log",55:"Jungle leaves",56:"Vine",57:"Melon",58:"Torch",59:"Chest",60:"Sandstone",61:"Cherry petals",130:"Bow",131:"Arrow",132:"Melon slice"});
@@ -2104,7 +2167,7 @@ holdBtn($("#bBreak"),()=>{mining=true;attackCD=0;},()=>{mining=false;});
 holdBtn($("#bPlace"),()=>useItem(),()=>{});
 $("#bFly").addEventListener("pointerdown",e=>{e.preventDefault();toggleFly();});
 
-function openMenu(){if(locked&&document.exitPointerLock)document.exitPointerLock();if(state==="inv")returnCursor();openBox=null;dlgNpc=null;setState("menu");save();menuMode("main");}
+function openMenu(){if(locked&&document.exitPointerLock)document.exitPointerLock();if(state==="inv")returnCursor();openBox=null;dlgNpc=null;setState("menu");save();menuMode("main");if(ACC.user)cloudPush(true);}
 function startPlay(){
   try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();if(actx.resume)actx.resume();if(!master){master=actx.createGain();master.connect(actx.destination);}master.gain.value=S.vol;}catch(e){}
   everPlayed=true;setState(dead?"dead":"play");canvas.focus({preventScroll:true});if(!dead)requestLock();if(IS_SITE)goOnline();}
@@ -2137,7 +2200,7 @@ const nickEl=$("#nick");nickEl.value=nick;
 nickEl.addEventListener("input",()=>{nick=nickEl.value.trim().slice(0,16)||"Player";try{localStorage.setItem("baloraCraft.nick",nick);}catch(e){}});
 $("#swatches").innerHTML=COLORS.map(c=>`<button class="sw${c===myColor?" sel":""}" data-c="${c}" style="background:${c}" aria-label="${c}"></button>`).join("");
 $("#swatches").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(!b)return;myColor=b.dataset.c;try{localStorage.setItem("baloraCraft.color",myColor);}catch(e2){}
-  document.querySelectorAll(".sw").forEach(x=>x.classList.toggle("sel",x===b));makeLocalModel();});
+  document.querySelectorAll(".sw").forEach(x=>x.classList.toggle("sel",x===b));makeLocalModel();acSaveProfile();});
 $("#langBtns").addEventListener("click",e=>{const b=e.target.closest("[data-l]");if(!b)return;LANG=b.dataset.l;try{localStorage.setItem("baloraCraft.lang",LANG);}catch(e2){}applyLang();});
 const FMT={rd:v=>t("s_chunks",{n:v}),fov:v=>v+"°",bright:v=>v+"%",sens:v=>v+"%",vol:v=>v+"%"};
 function renderSettings(){
@@ -2169,7 +2232,7 @@ $("#lookBtn").addEventListener("click",openLook);$("#lookDone").addEventListener
 $("#lookRows").addEventListener("click",e=>{const b=e.target.closest("[data-lk]");if(!b)return;const k=b.dataset.lk,c=b.dataset.c;
   if(k==="shirt"){myColor=c;try{localStorage.setItem("baloraCraft.color",c);}catch(e2){}document.querySelectorAll("#swatches .sw").forEach(x=>x.classList.toggle("sel",x.dataset.c===c));}
   else{LOOK[k]=c;try{localStorage.setItem("baloraCraft.look",JSON.stringify(LOOK));}catch(e2){}}
-  makeLocalModel();presKey="";renderLook();});
+  makeLocalModel();presKey="";renderLook();acSaveProfile();});
 $("#setDone").addEventListener("click",closeSettings);
 $("#setReset").addEventListener("click",()=>{const aoWas=S.ao;S=Object.assign({},SDEF);saveS();if(aoWas!==S.ao)queueAll();applyGfx();renderSettings();});
 function applyLang(){
@@ -2235,7 +2298,7 @@ function applyPState(s){if(Array.isArray(s.p)){P.x=wrapC(+s.p[0]||0);P.y=+s.p[1]
 function save(){try{
   if(worldKind==="mp")localStorage.setItem(MKEY,JSON.stringify(pstate()));
   else if(worldKind==="p2p")localStorage.setItem("baloraCraft.p2p",JSON.stringify(pstate()));
-  else if(hasSave)localStorage.setItem(SKEY,JSON.stringify(Object.assign({v:4,seed,wtype,dim,editsAll,t:dayT},pstate())));
+  else if(hasSave)localStorage.setItem(SKEY,JSON.stringify(Object.assign({v:4,ts:Date.now(),seed,wtype,dim,editsAll,t:dayT},pstate())));
   dirty=false;}catch(e){}}
 function loadJSON(k){try{return JSON.parse(localStorage.getItem(k)||"null");}catch(e){return null;}}
 function loadSingleOrPreview(){
@@ -2638,7 +2701,7 @@ function frame(now){
    ci.hidden=!show;}
   renderBars();
   if(netOn()){presT-=dt;if(presT<=0){presT=P2.role?0.09:0.07;sendPresence();}}
-  saveT+=dt;if(saveT>5){saveT=0;if(live)save();}
+  saveT+=dt;if(saveT>5){saveT=0;if(live){save();if(ACC.user)cloudPush(false);}}
   swingT=Math.min(1,swingT+dt*4);
   const showHand=state==="play"&&!thirdPerson&&!dead;
   renderer.clear();renderer.render(scene,camera);
@@ -2648,6 +2711,104 @@ function frame(now){
     handGroup.rotation.set(-s*0.9,s*0.35,0);
     renderer.clearDepth();renderer.render(handScene,handCam);}
 }
+/* ================= accounts (public site only, Firebase) =================
+   FB_CFG comes from the Firebase console (Project settings > Your apps > Web app). It is a public
+   web config, not a secret; access is guarded by the Firestore rules in docs/firestore.rules. */
+const FB_CFG=null;
+const FB_V="10.12.5",FB_URL="https://www.gstatic.com/firebasejs/"+FB_V+"/";
+const ACC={ready:false,user:null,prof:null,db:null,auth:null,lastUp:0,big:false,profT:0};
+const acOn=()=>IS_SITE&&!!FB_CFG;
+const guestChosen=()=>{try{return localStorage.getItem("baloraCraft.guest")==="1";}catch(e){return false;}};
+function loadScript(src){return new Promise((res,rej)=>{const s2=document.createElement("script");s2.src=src;s2.onload=()=>res();s2.onerror=()=>rej(new Error("load"));document.head.appendChild(s2);});}
+function acMsg(m,ok){const el=$("#acMsg");el.textContent=m||"";el.hidden=!m;el.style.color=ok?"var(--ok)":"";}
+function acErrText(e){const c=(e&&e.code)||"";
+  if(c.includes("invalid-credential")||c.includes("wrong-password")||c.includes("user-not-found"))return t("acErrCred");
+  if(c.includes("email-already-in-use"))return t("acErrUsed");if(c.includes("weak-password"))return t("acErrWeak");
+  if(c.includes("invalid-email")||c.includes("missing-email"))return t("acErrEmail");if(c.includes("popup-closed")||c.includes("cancelled-popup"))return "";
+  if(c.includes("network"))return t("acNet");if(c.includes("too-many"))return t("acErrMany");if(c.includes("unauthorized-domain"))return t("acErrDomain");
+  return t("acErr");}
+function showAcct(v){$("#acct").hidden=false;menu.hidden=true;$("#acLoginV").hidden=v!=="login";$("#acNickV").hidden=v!=="nick";$("#acGuest").hidden=v!=="login";acMsg("");
+  document.querySelectorAll(".acLogo").forEach(im=>{if(!im.src)im.src=icon(GRASS);});}
+function hideAcct(){$("#acct").hidden=true;if(state==="menu"){menu.hidden=false;menuMode($("#newBox").hidden?"main":"new");}}
+function renderAcct(){const row=$("#acctRow");row.hidden=!acOn();if(!acOn())return;
+  const inn=!!(ACC.user&&ACC.prof);$("#acctName").textContent=inn?t("acSignedAs",{n:ACC.prof.nick}):t("acGuestNow");
+  $("#acctBtn").textContent=t(inn?"acLogout":"acLoginBtn");nickEl.disabled=inn;renderFriends();}
+async function acInit(){if(!acOn())return;
+  try{await loadScript(FB_URL+"firebase-app-compat.js");await Promise.all([loadScript(FB_URL+"firebase-auth-compat.js"),loadScript(FB_URL+"firebase-firestore-compat.js")]);}
+  catch(e){renderAcct();return;}
+  try{firebase.initializeApp(FB_CFG);ACC.auth=firebase.auth();ACC.db=firebase.firestore();ACC.ready=true;}catch(e){return;}
+  ACC.auth.getRedirectResult().catch(e=>{if(!$("#acct").hidden)acMsg(acErrText(e));});
+  ACC.auth.onAuthStateChanged(u=>{ACC.user=u;
+    if(u)acAfterLogin();else{ACC.prof=null;nickEl.disabled=false;renderAcct();if(!guestChosen()&&state==="menu")showAcct("login");}});}
+async function acAfterLogin(){const u=ACC.user;
+  try{const d=await ACC.db.collection("users").doc(u.uid).get();
+    if(!d.exists||!d.data().nick){showAcct("nick");$("#acNick").value=/^Player\d+$/.test(nick)?"":nick;setTimeout(()=>$("#acNick").focus(),50);return;}
+    ACC.prof=d.data();if(!Array.isArray(ACC.prof.friends))ACC.prof.friends=[];applyProfile();hideAcct();await cloudPull();}
+  catch(e){showAcct("login");acMsg(acErrText(e));}}
+function applyProfile(){const pf=ACC.prof;nick=String(pf.nick).slice(0,16);nickEl.value=nick;try{localStorage.setItem("baloraCraft.nick",nick);}catch(e){}
+  if(COLORS.includes(pf.color)){myColor=pf.color;try{localStorage.setItem("baloraCraft.color",myColor);}catch(e){}document.querySelectorAll("#swatches .sw").forEach(x=>x.classList.toggle("sel",x.dataset.c===myColor));}
+  if(pf.look&&typeof pf.look==="object")for(const k in LOOK)if(typeof pf.look[k]==="string"&&/^#[0-9a-fA-F]{6}$/.test(pf.look[k]))LOOK[k]=pf.look[k];
+  try{localStorage.setItem("baloraCraft.look",JSON.stringify(LOOK));}catch(e){}
+  makeLocalModel();presKey="";renderAcct();
+  if(P2.peer&&P2.id!==nickId(nick)&&!P2.role){try{P2.peer.destroy();}catch(e){}P2.peer=null;P2.status="off";}
+  if(state==="play")goOnline();}
+function acSaveProfile(){if(!ACC.user||!ACC.prof)return;clearTimeout(ACC.profT);
+  ACC.profT=setTimeout(()=>{ACC.db.collection("users").doc(ACC.user.uid).set({color:myColor,look:LOOK},{merge:true}).catch(()=>{});},1500);}
+async function saveNick(){const v=$("#acNick").value.trim().slice(0,16),id=nickId(v);
+  if(id.length<2){acMsg(t("acNickBad"));return;}
+  const u=ACC.user,db=ACC.db;$("#acNickSave").disabled=true;
+  try{await db.runTransaction(async tx=>{const nr=db.collection("nicks").doc(id),ns=await tx.get(nr);
+      if(ns.exists&&ns.data().uid!==u.uid)throw{code:"taken"};
+      tx.set(nr,{uid:u.uid,nick:v});
+      tx.set(db.collection("users").doc(u.uid),{nick:v,nid:id,color:myColor,look:LOOK,friends:[],created:Date.now()},{merge:true});});
+    ACC.prof={nick:v,nid:id,color:myColor,look:Object.assign({},LOOK),friends:[]};applyProfile();hideAcct();showToast(t("acWelcome",{n:v}));await cloudPull();}
+  catch(e){acMsg(e&&e.code==="taken"?t("acNickTaken"):acErrText(e));}
+  $("#acNickSave").disabled=false;}
+function cloudRef(){return ACC.db.collection("users").doc(ACC.user.uid).collection("data").doc("save");}
+async function cloudPull(){if(!ACC.user)return;
+  try{const d=await cloudRef().get(),loc=loadJSON(SKEY),lt=(loc&&loc.ts)||0;
+    if(d.exists){const c=d.data();
+      if(typeof c.json==="string"&&(c.ts||0)>lt&&state==="menu"&&!P2.role&&worldKind==="single"){
+        try{localStorage.setItem(SKEY,c.json);}catch(e){}loadSingleOrPreview();menuMode(hasSave?"main":"new");showToast(t("acSynced"));return;}}
+    await cloudPush(true);}catch(e){}}
+async function cloudPush(force){if(!ACC.user||worldKind!=="single"||!hasSave)return;const now=Date.now();if(!force&&now-ACC.lastUp<45000)return;ACC.lastUp=now;
+  save();let str=null;try{str=localStorage.getItem(SKEY);}catch(e){}if(!str)return;
+  if(str.length>900000){if(!ACC.big){ACC.big=true;showToast(t("acCloudBig"));}return;}
+  let ts=now;try{ts=JSON.parse(str).ts||now;}catch(e){}
+  try{await cloudRef().set({json:str,ts});}catch(e){}}
+function renderFriends(){const box=$("#frBox");box.hidden=!(ACC.user&&ACC.prof);if(box.hidden)return;const fr=ACC.prof.friends||[];
+  $("#frList").innerHTML=fr.length?fr.map((n,i)=>`<div class="frRow"><span>${esc(n)}</span><button class="btn primary" data-frc="${i}">${esc(t("onCall"))}</button><button class="closeBtn" data-frx="${i}" aria-label="${esc(t("frRemove"))}">×</button></div>`).join(""):`<p class="note">${esc(t("frNone"))}</p>`;}
+async function saveFriends(){try{await ACC.db.collection("users").doc(ACC.user.uid).set({friends:ACC.prof.friends},{merge:true});}catch(e){onMsg(acErrText(e));}}
+async function addFriend(){if(!ACC.prof)return;const v=$("#frIn").value.trim().slice(0,16),id=nickId(v);if(id.length<2){onMsg(t("onBadId"));return;}
+  if(id===nickId(nick)){onMsg(t("onSelf"));return;}
+  const fr=ACC.prof.friends||[];if(fr.some(x=>nickId(x)===id)){onMsg(t("frAdded",{n:v}),true);return;}
+  try{const d=await ACC.db.collection("nicks").doc(id).get();if(!d.exists){onMsg(t("frNotFound",{n:v}));return;}
+    fr.push(String(d.data().nick||v).slice(0,16));ACC.prof.friends=fr.slice(-50);await saveFriends();$("#frIn").value="";onMsg(t("frAdded",{n:v}),true);renderFriends();}
+  catch(e){onMsg(acErrText(e));}}
+$("#frAddBtn").addEventListener("click",addFriend);
+$("#frIn").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();addFriend();}});
+$("#frList").addEventListener("click",e=>{const c=e.target.closest("[data-frc]"),x=e.target.closest("[data-frx]");if(!ACC.prof)return;
+  if(c){const n=ACC.prof.friends[+c.dataset.frc];if(n)callFriend(n,n);}
+  else if(x){ACC.prof.friends.splice(+x.dataset.frx,1);saveFriends();renderFriends();}});
+$("#acGoogle").addEventListener("click",async()=>{if(!ACC.ready){acMsg(t("acNet"));return;}acMsg("");
+  const pr=new firebase.auth.GoogleAuthProvider();
+  try{await ACC.auth.signInWithPopup(pr);}catch(e){const c=(e&&e.code)||"";
+    if(c.includes("popup-blocked")||c.includes("operation-not-supported")){try{await ACC.auth.signInWithRedirect(pr);}catch(e2){acMsg(acErrText(e2));}}else acMsg(acErrText(e));}});
+async function emailAuth(signup){if(!ACC.ready){acMsg(t("acNet"));return;}const em=$("#acEmail").value.trim(),pw=$("#acPass").value;
+  if(!em){acMsg(t("acErrEmail"));return;}if(pw.length<6){acMsg(t("acErrWeak"));return;}acMsg("");
+  try{if(signup)await ACC.auth.createUserWithEmailAndPassword(em,pw);else await ACC.auth.signInWithEmailAndPassword(em,pw);$("#acPass").value="";}catch(e){acMsg(acErrText(e));}}
+$("#acLogin").addEventListener("click",()=>emailAuth(false));
+$("#acSignup").addEventListener("click",()=>emailAuth(true));
+$("#acPass").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();emailAuth(false);}});
+$("#acForgot").addEventListener("click",async()=>{const em=$("#acEmail").value.trim();if(!em){acMsg(t("acErrEmail"));return;}
+  try{await ACC.auth.sendPasswordResetEmail(em);acMsg(t("acResetSent"),true);}catch(e){acMsg(acErrText(e));}});
+$("#acNickSave").addEventListener("click",saveNick);
+$("#acNick").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();saveNick();}});
+$("#acGuest").addEventListener("click",()=>{try{localStorage.setItem("baloraCraft.guest","1");}catch(e){}hideAcct();});
+$("#acctBtn").addEventListener("click",async()=>{if(ACC.user&&ACC.prof){await cloudPush(true);try{await ACC.auth.signOut();}catch(e){}try{localStorage.setItem("baloraCraft.guest","1");}catch(e){}showToast(t("acBye"));}
+  else{try{localStorage.removeItem("baloraCraft.guest");}catch(e){}if(ACC.user)acAfterLogin();else showAcct("login");}});
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")cloudPush(true);});
+
 /* ================= boot ================= */
 applyLang();$("#loading").hidden=false;
 setTimeout(()=>{
@@ -2656,6 +2817,7 @@ setTimeout(()=>{
   $("#loading").hidden=true;menuMode(hasSave?"main":"new");renderHotbar();applyLang();
   requestAnimationFrame(frame);
   initCaps();
+  $("#siteBox").hidden=IS_SITE;renderAcct();acInit();
 },30);
 })();
 </script>
