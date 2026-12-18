@@ -2146,7 +2146,7 @@ function startPlay(){
   try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();if(actx.resume)actx.resume();if(!master){master=actx.createGain();master.connect(actx.destination);}master.gain.value=S.vol;}catch(e){}
   everPlayed=true;setState(dead?"dead":"play");canvas.focus({preventScroll:true});if(!dead)requestLock();if(IS_SITE)goOnline();}
 function openInv(){if(state!=="play")return;nearT=nearStation(TABLE);nearF=nearStation(FURNACE);returnGrid();gridN=nearT?3:2;if(mode!=="creative")sideTab="craft";setState("inv");if(locked&&document.exitPointerLock)document.exitPointerLock();renderInv();}
-function returnCursor(){returnGrid();if(cursor){if(mode==="survival")addItem(cursor.id,cursor.n);cursor=null;}cursorEl.hidden=true;}
+function returnCursor(){returnGrid();if(cursor){if(mode==="survival"||openBox)addItem(cursor.id,cursor.n);cursor=null;}cursorEl.hidden=true;}
 function closeInv(){returnCursor();openBox=null;setState("play");renderHotbar();requestLock();}
 $("#pause").addEventListener("click",openMenu);
 $("#bagBtn").addEventListener("click",()=>{if(state==="play")openInv();else if(state==="inv")closeInv();});
